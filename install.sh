@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Fedora 44 Sway (Wayland-only) bootstrap for ~/Dotfiles
+# Fedora 45 Sway (Wayland-only) bootstrap for ~/Dotfiles
 #
 #   git clone <your dotfiles repo> ~/Dotfiles && cd ~/Dotfiles && git checkout sway
 #   ./install.sh              # everything

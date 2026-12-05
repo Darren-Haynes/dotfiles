@@ -1,6 +1,6 @@
 # Dotfiles
 
-A Wayland-only **Fedora Sway** workstation, described entirely in files: compositor, bar, launcher, terminal, editors, prompts, notifications, GTK/icon themes, and a keyboard layout, all wearing one of three palettes, **Bubblegum**, **shhhed** or **Milo**, each in dark and light with switchable accents. One idempotent script rebuilds it on a fresh machine.
+A Wayland-only **Fedora Sway** desktop and laptop setup, described entirely in files: compositor, bar, launcher, terminal, editors, prompts, notifications, GTK/icon themes, and a keyboard layout, all wearing one of three palettes, **Bubblegum**, **shhhed** or **Milo**, each in dark and light with switchable accents. One idempotent script rebuilds it on a fresh machine.
 
 The machine is used mostly as a **headless thin-client desktop**. Sway renders to a virtual output that `wayvnc` streams to a TigerVNC client on a Mac, so the setup is designed to feel right over a remote link: no Xwayland, keyboard-first window management, and a handful of small scripts that make tiling workflows one keypress.
 
@@ -32,11 +32,13 @@ How a login becomes a working desktop:
 
 ```mermaid
 flowchart TD
-    LM[lightdm / SDDM] -->|ssh-agent (lightdm) or gcr-ssh-agent (spin)| S[sway + swayfx]
+    LM[SDDM] -->|gcr-ssh-agent| S[sway + swayfx]
     S --> CFG["sway/config<br/>(extends Fedora's sway-config)"]
-    CFG --> HO["HEADLESS-1 virtual output<br/>2240x1260"]
+    CFG --> HOST["sway/host.conf<br/>(desktop or laptop profile)"]
+    HOST -->|desktop| HO["HEADLESS-1 virtual output<br/>2240x1260"]
     HO --> VNC["wayvnc 127.0.0.1:5900"]
     VNC -.->|SSH tunnel| MAC[TigerVNC on macOS]
+    HOST -->|laptop| LAP["swayidle, power-profile-auto.sh<br/>brightness, volume and mic keys"]
     CFG --> BAR[waybar]
     CFG --> WP["wallpaper-picker.sh --restore"]
     CFG --> KEY["ssh-add-login.sh<br/>(one rofi passphrase prompt per login)"]
@@ -87,6 +89,16 @@ Each family keeps its own last accent, so flipping between them restores both. T
 | `toggle-titlebars.sh` | Show or hide tab titlebars while staying in a tabbed layout. |
 | `wallpaper-picker.sh` | Rofi thumbnail grid (ImageMagick thumbnails, cached) that applies and persists a wallpaper. |
 | `screen-recorder-toggle.sh` | Start/stop `wf-recorder`. |
+| `btop-scratchpad.sh` | Show the running btop scratchpad, or start it; bound to the waybar cpu, memory and temperature clicks. |
+| `wifi-menu.sh` | Rofi and `nmcli` Wi-Fi picker (waybar network left click). |
+
+### Host profiles
+
+`sway/config` ends with `include ~/Dotfiles/sway/host.conf`. `install.sh` symlinks that untracked file to `sway/hosts/laptop.conf` when a battery is present, otherwise `sway/hosts/desktop.conf`; set `HOST_PROFILE=laptop|desktop` to override. The desktop profile creates the headless output, starts `wayvnc` and pins workspaces to it. The laptop profile adds touchpad and keyboard options, brightness/volume/mic keys, idle lock and suspend (`idle-suspend.sh`), automatic power profiles (`power-profile-auto.sh`) and a waybar camera on/off toggle (`camera-toggle.sh`, which installs a narrow sudoers rule for `modprobe uvcvideo`).
+
+### Screenshots
+
+`Print` copies the focused output to the clipboard, `Shift+Print` an area, `Ctrl+Print` the active window. Add `Super` to save a timestamped PNG to `~/Pictures/Screenshots` instead.
 
 ---
 
@@ -96,7 +108,7 @@ Each family keeps its own last accent, so flipping between them restores both. T
 |---|---|
 | **swayfx** (sway fork) | Same config and IPC as sway, plus blur, rounded corners and shadows. Installed with `--allowerasing` because it replaces stock sway. |
 | **Extend, don't replace, Fedora's sway config** | The spin's stock bar, session units and defaults stay intact; local config layers on top. |
-| **Headless output + wayvnc** | A fixed, known-size virtual display means a consistent layout no matter which client connects. |
+| **Headless output + wayvnc (desktop profile)** | A fixed, known-size virtual display means a consistent layout no matter which client connects. |
 | **VNC on loopback, reached over SSH** | The remote display is never exposed on the network; authentication and encryption are left to SSH. |
 | **Plain files, no framework** | Symlinks and shell scripts only. Easy to audit, nothing to update, and trivial to reason about. |
 | **foot over heavier terminals** | Fast, Wayland-native, small config; named windows via `--app-id` make it scriptable from sway. |
@@ -112,7 +124,7 @@ Each family keeps its own last accent, so flipping between them restores both. T
 
 ```text
 Dotfiles/
-├── install.sh              # idempotent Fedora 44 Sway bootstrap (--dry-run, --links-only)
+├── install.sh              # idempotent Fedora 45 Sway bootstrap (--dry-run, --links-only)
 ├── sway/                   # sway(fx) config and helper scripts (see table above)
 ├── waybar/                 # bar config and stylesheet
 ├── foot/                   # terminal config (colors-<family>.ini palettes)
@@ -179,7 +191,7 @@ See `sway/config` for the complete list.
 - **Idempotent installer.** Re-running reports `ok` for links already in place and changes nothing. Every step is skipped when its result already exists.
 - **Dry run.** `./install.sh --dry-run` prints every action without touching the system.
 - **Non-destructive.** Anything that would be overwritten is renamed to `<name>.bak.<timestamp>`.
-- **Verified in isolation.** The link phase was exercised against a throwaway `$HOME`: all links created correctly, a second run made zero changes, backups worked, and the zsh prompt and aliases loaded. A full run on a fresh VM is the next planned test; the package list was checked against the Fedora 44 repositories.
+- **Verified in isolation.** The link phase was exercised against a throwaway `$HOME`: all links created correctly, a second run made zero changes, backups worked, and the zsh prompt and aliases loaded. The package list was checked against the Fedora 45 repositories, and a full run was done on a fresh Fedora 45 Sway spin laptop.
 - **Behaviour tested, not assumed.** Helper scripts (terminal handling, vault locking, theme toggle, the foot+Zed split) were exercised against a live sway session, including failure paths such as a missing `foot-main`, a busy vault and stale aliases.
 - **Secrets stay out.** The installer has no credentials. Git identity, SSH keys and private aliases are handled outside the repo; the SSH key is loaded once per login through a rofi passphrase prompt, never stored.
 - **Shell syntax checked.** `bash -n` on the installer and scripts; the zsh config is sourced in a clean interactive shell as a smoke test.
@@ -188,7 +200,7 @@ See `sway/config` for the complete list.
 
 ## Getting Started
 
-> Target: a fresh **Fedora 44 Sway spin**, run as a normal user. The repo must live at `~/Dotfiles`.
+> Target: a fresh **Fedora 45 Sway spin**, run as a normal user. The repo must live at `~/Dotfiles`.
 
 ```bash
 git clone https://github.com/Darren-Haynes/dotfiles.git ~/Dotfiles
@@ -211,7 +223,7 @@ After it finishes, log out and back in. The script prints the remaining manual s
 - **Git identity and SSH key** (keep these private; generate with `ssh-keygen -t ed25519` and add the public key to GitHub).
 - **Optional private dotfiles:** set `PRIVATE_DOTFILES_REPO=<ssh url>` and re-run with `--links-only` to clone a separate private repo (private aliases, etc.).
 - **Brave theme:** load `~/.local/share/bubblegum/brave-theme` via `brave://extensions` (Developer mode, Load unpacked). The directory is generated from `brave/brave-theme-<family>` (dark and light manifests) and follows the theme toggle; a running Brave picks up the change on its next start, or when you press Reload on its card in `brave://extensions`.
-- **Remote desktop:** `wayvnc` listens on `127.0.0.1:5900`; enable `sshd` yourself if you want to reach it through an SSH tunnel.
+- **Remote desktop (desktop profile only):** `wayvnc` listens on `127.0.0.1:5900`; enable `sshd` yourself if you want to reach it through an SSH tunnel.
 
 ### Using the pieces on their own
 
