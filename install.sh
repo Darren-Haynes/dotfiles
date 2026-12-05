@@ -311,6 +311,25 @@ setup_links() {
 configure_system() {
     log "System configuration"
 
+    # Waybar camera switch (sway/camera-toggle.sh): allow loading/unloading the
+    # uvcvideo driver without a password. Only these two exact commands.
+    local rule=/etc/sudoers.d/camera-toggle
+    if grep -qs '^0e$' /sys/bus/usb/devices/*/bInterfaceClass && [ ! -f "$rule" ]; then
+        info "allowing passwordless 'modprobe [-r] uvcvideo' for the camera switch"
+        if (( DRY_RUN )); then
+            info "[dry-run] install $rule (checked with visudo)"
+        else
+            local tmp; tmp="$(mktemp)"
+            printf '%s ALL=(root) NOPASSWD: /usr/bin/modprobe uvcvideo, /usr/bin/modprobe -r uvcvideo\n' "$USER" > "$tmp"
+            if sudo visudo -cf "$tmp" >/dev/null; then
+                sudo install -m 0440 -o root -g root "$tmp" "$rule"
+            else
+                warn "sudoers rule failed validation; camera switch will not work"
+            fi
+            rm -f "$tmp"
+        fi
+    fi
+
     # Default shell -> zsh
     if command -v zsh >/dev/null 2>&1; then
         local current; current="$(getent passwd "$USER" | cut -d: -f7)"
