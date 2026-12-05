@@ -93,7 +93,7 @@
     "custom/power-draw": {
         "format": "{}",
         "return-type": "json",
-        "interval": 3,
+        "interval": 5,
         "exec": "$HOME/Dotfiles/sway/power-draw.sh"
     },
     "custom/camera": {
