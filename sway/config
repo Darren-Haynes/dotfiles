@@ -88,6 +88,14 @@ bindsym Ctrl+$mod+a exec grimshot --notify copy area
 bindsym Ctrl+$mod+s exec grimshot --notify copy output
 # 3. Ctrl + Super + w -> Screenshot ONLY the focused tiling application client window
 bindsym Ctrl+$mod+w exec grimshot --notify copy active
+# Print key: Print = whole output, Shift = area, Ctrl = active window (all to clipboard)
+bindsym Print exec grimshot --notify copy output
+bindsym Shift+Print exec grimshot --notify copy area
+bindsym Ctrl+Print exec grimshot --notify copy active
+# Super + Print variants save a PNG to ~/Pictures/Screenshots instead
+bindsym $mod+Print exec mkdir -p ~/Pictures/Screenshots && grimshot --notify save output ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png
+bindsym $mod+Shift+Print exec mkdir -p ~/Pictures/Screenshots && grimshot --notify save area ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png
+bindsym $mod+Ctrl+Print exec mkdir -p ~/Pictures/Screenshots && grimshot --notify save active ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png
 bindsym Ctrl+Mod1+Mod4+g exec ~/Dotfiles/bash-scripts/toggle_gaps_sway.sh
 
 # ==============================================================================
