@@ -32,7 +32,7 @@ How a login becomes a working desktop:
 
 ```mermaid
 flowchart TD
-    LM[lightdm] -->|wraps session in ssh-agent| S[sway + swayfx]
+    LM[lightdm / SDDM] -->|ssh-agent (lightdm) or gcr-ssh-agent (spin)| S[sway + swayfx]
     S --> CFG["sway/config<br/>(extends Fedora's sway-config)"]
     CFG --> HO["HEADLESS-1 virtual output<br/>2240x1260"]
     HO --> VNC["wayvnc 127.0.0.1:5900"]
