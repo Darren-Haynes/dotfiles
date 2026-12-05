@@ -80,6 +80,7 @@ window#waybar.hidden {
 #tray,
 #mode,
 #custom-camera,
+#custom-power-draw,
 #scratchpad,
 #mpd {
     padding: 0 12px;
