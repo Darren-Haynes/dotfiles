@@ -228,6 +228,20 @@ setup_links() {
     for d in sway waybar foot rofi btop yazi swappy nvim; do
         link "$DOTFILES/$d" "$HOME/.config/$d"
     done
+
+    # Per-machine sway outputs: laptop = physical screen, desktop = headless VNC
+    # canvas. Override with HOST_PROFILE=desktop|laptop; default is laptop when a
+    # battery is present. An existing sway/host.conf is kept.
+    local profile="${HOST_PROFILE:-}"
+    if [ -z "$profile" ]; then
+        if compgen -G "/sys/class/power_supply/BAT*" >/dev/null; then profile=laptop; else profile=desktop; fi
+    fi
+    if [ -e "$DOTFILES/sway/host.conf" ] || [ -L "$DOTFILES/sway/host.conf" ]; then
+        info "ok      sway/host.conf (kept)"
+    else
+        info "host profile: $profile"
+        run ln -s "hosts/$profile.conf" "$DOTFILES/sway/host.conf"
+    fi
     link "$DOTFILES/zellij/config.kdl"   "$HOME/.config/zellij/config.kdl"
     link "$DOTFILES/zed/settings.json"   "$HOME/.config/zed/settings.json"
     link "$DOTFILES/zed/keymap.json"     "$HOME/.config/zed/keymap.json"
@@ -351,7 +365,7 @@ post_notes() {
          created by sway/toggle-theme.sh --apply (run at login) and follows dark/light.
     4. Wallpaper: green-tree-mist.jpg is copied to ~/Pictures/Wallpaper; add more
          there and pick with Mod+Shift+w.
-    5. Remote desktop: wayvnc listens on 127.0.0.1:5900. To reach it over an SSH
+    5. Remote desktop (desktop profile only): wayvnc listens on 127.0.0.1:5900. To reach it over an SSH
          tunnel, enable sshd yourself:  sudo systemctl enable --now sshd
 EOF
 }
