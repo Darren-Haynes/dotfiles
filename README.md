@@ -214,7 +214,7 @@ cd ~/Dotfiles
 What it does, in order:
 
 1. Enables repositories (RPM Fusion, selected COPRs, Brave) and installs `swayfx`, the CLI/TUI tools, the Sway session pieces (waybar, foot, rofi, dunst, grim/slurp/swappy, wf-recorder, wayvnc, ...), Neovim, fonts, and Brave.
-2. Adds Flathub, the Zed editor, the Pure prompt, and the Colloid icon theme (then recolours it for each theme family).
+2. Adds Flathub (Bitwarden and Anki flatpaks), the Zed editor, the Pure prompt, and the Colloid icon theme (then recolours it for each theme family).
 3. Symlinks configs into `~/.config`, `~/.themes`, `~/.vimrc`, `~/.zshrc` and helper scripts into `~/.local/bin`.
 4. Sets zsh as the login shell, Brave as the default browser, and the Bubblegum GTK/icon defaults (switch families afterwards with `Mod1+Shift+t`).
 

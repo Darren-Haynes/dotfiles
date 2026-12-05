@@ -162,10 +162,11 @@ install_packages() {
 }
 
 install_extras() {
-    log "Flatpak apps (Bitwarden)"
+    log "Flatpak apps (Bitwarden, Anki)"
     run sudo flatpak remote-add --if-not-exists --system flathub \
         https://dl.flathub.org/repo/flathub.flatpakrepo
     run sudo flatpak install -y --system flathub com.bitwarden.desktop
+    run sudo flatpak install -y --system flathub net.ankiweb.Anki
 
     log "Zed editor"
     if [ -x "$HOME/.local/bin/zed" ]; then
