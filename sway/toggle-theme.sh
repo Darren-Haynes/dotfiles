@@ -7,7 +7,7 @@
 #   toggle-theme.sh --apply          re-apply the saved selection (e.g. at login)
 #
 # Updates: GTK theme, icon theme, color-scheme, sway window borders, waybar,
-# rofi, dunst notification colors, foot (new and running terminals), btop, the
+# rofi, dunst notification colors, foot (new and running terminals), qutebrowser, btop, the
 # Zed theme, the Brave theme directory, running vim/nvim sessions, and the
 # GTK_THEME override used by xdg-desktop-portal-gtk (the file picker / print dialog).
 # Generated GTK/icon themes (everything except Bubblegum pink) are built on first
@@ -92,6 +92,10 @@ pkill -SIGUSR2 -x waybar 2>/dev/null
 # foot: new windows read ~/.local/state/foot/theme.ini; running ones are
 # recoloured live with OSC escape sequences.
 "$DOTFILES/sway/apply-foot-colors.sh" "$family" "$variant" "$accent"
+
+# qutebrowser: colour file sourced by qutebrowser/config.py; a running
+# instance reloads its config immediately.
+"$DOTFILES/sway/apply-qutebrowser-colors.sh" "$family" "$variant" "$accent"
 
 # btop reloads its theme on SIGUSR2.
 "$DOTFILES/sway/apply-btop-theme.sh" "$family"
