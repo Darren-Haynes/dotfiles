@@ -53,3 +53,4 @@ alias bw="flatpak run --command=bw com.bitwarden.desktop"
 # PATHS
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="/var/lib/flatpak/exports/bin:$PATH"
+eval "$(luarocks path)"   
