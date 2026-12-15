@@ -228,7 +228,7 @@ setup_links() {
 
     log "Linking config into ~/.config"
     local d
-    for d in sway waybar foot rofi btop yazi swappy nvim; do
+    for d in sway waybar foot rofi btop yazi swappy nvim qutebrowser; do
         link "$DOTFILES/$d" "$HOME/.config/$d"
     done
 

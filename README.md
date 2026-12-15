@@ -143,6 +143,7 @@ Dotfiles/
 ├── zed/                    # Zed settings, keymap, Bubblegum, shhhed and Milo themes
 ├── brave/                  # Brave browser themes per family (load unpacked)
 ├── swappy/                 # screenshot annotation config
+├── qutebrowser/            # qutebrowser config (linked to ~/.config/qutebrowser)
 ├── SpeedCrunch/            # calculator colour schemes and seed settings
 ├── ipython/                # IPython profile
 ├── glove80/                # Glove80 (ZMK) keyboard layout, keymap and firmware
