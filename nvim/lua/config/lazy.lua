@@ -32,4 +32,9 @@ require("lazy").setup({
   install = { colorscheme = { "habamax" } },
   -- automatically check for plugin updates
   checker = { enabled = true },
+  -- lazy resets the runtimepath; keep the bundled colorscheme findable so
+  -- sync_with_system() can re-apply it later (needed for the light variant).
+  performance = {
+    rtp = { paths = { vim.fn.stdpath("config") .. "/neovim-bubblegum" } },
+  },
 })

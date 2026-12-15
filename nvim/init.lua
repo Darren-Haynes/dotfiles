@@ -16,6 +16,18 @@ vim.opt.softtabstop = 4   -- <Tab> in insert mode inserts 4 spaces
 vim.opt.completeopt = "menu,menuone,noselect"
 vim.opt.expandtab = true  -- use spaces instead of tabs   
 
+-- Alt+hjkl moves between splits, including out of a terminal buffer.
+for _, key in ipairs({ "h", "j", "k", "l" }) do
+  vim.keymap.set("n", "<M-" .. key .. ">", "<C-w>" .. key, { desc = "Go to split " .. key })
+  vim.keymap.set("t", "<M-" .. key .. ">", "<C-\\><C-n><C-w>" .. key, { desc = "Go to split " .. key })
+end
+
+-- Entering a terminal buffer (new or via a split move) drops into insert mode.
+vim.api.nvim_create_autocmd({ "TermOpen", "BufEnter", "WinEnter" }, {
+  pattern = "term://*",
+  callback = function() vim.cmd("startinsert") end,
+})
+
 require("config.lazy")
 
 -- ── LSP overrides ──────────────────────────────────────────
