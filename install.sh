@@ -132,6 +132,8 @@ install_packages() {
         # Shell & CLI
         zsh git git-delta curl lsd fzf vim-enhanced neovim jq btop yazi zellij
         ImageMagick mpv gocryptfs python3-ipython xdg-utils flatpak
+        # C# development (Neovim's Mason installs OmniSharp, which needs the SDK and unzip)
+        dotnet-sdk-10.0 unzip
         # Sway session pieces (most ship with the Sway spin; dnf skips what's there)
         waybar foot rofi dunst swaybg swayidle swaylock
         grim slurp grimshot swappy wl-clipboard cliphist
