@@ -16,7 +16,7 @@ Both screenshots are the same workspace (Neovim, Thunar and a terminal) before a
 
 ## Highlights
 
-- **One palette, everywhere.** Three theme families, Bubblegum, shhhed and Milo, each in dark and light with four accents, are implemented for GTK 3/4, the XDG file-chooser portal, Colloid-derived icon folders, sway borders, dunst, rofi, waybar, foot, btop, Zed, SpeedCrunch, Brave, Vim and Neovim. Family, dark/light and accent switch independently and live.
+- **One palette, everywhere.** Three theme families, Bubblegum, shhhed and Milo, each in dark and light with four accents, are implemented for GTK 3/4, the XDG file-chooser portal, Colloid-derived icon folders, sway borders, dunst, rofi, waybar, foot, btop, Zed, SpeedCrunch, Brave, qutebrowser, Vim and Neovim. Family, dark/light and accent switch independently and live.
 - **One keypress flips the whole desktop** between dark and light, including icons, notifications, the file picker, and running Vim/Neovim sessions.
 - **Remote-friendly and locked down.** `wayvnc` binds to `127.0.0.1` only and is reached through an SSH tunnel, and the SSH key is unlocked once per login session.
 - **Wayland-only by design.** The install script avoids X11 packages and tools (`xsel`, `xclip`, X11 screenshot tools). `Xwayland` is present only because Fedora's sway config package hard-requires it.
@@ -61,6 +61,7 @@ flowchart LR
     T --> F["foot terminals<br/>OSC colours to running ttys"]
     T --> Z["Zed + btop<br/>hot-reloaded theme"]
     T --> B["Brave theme directory<br/>(applies on next start)"]
+    T --> Q["qutebrowser colours<br/>(generated file + live :config-source)"]
     T --> N["themed notification"]
 ```
 
