@@ -203,7 +203,7 @@ install_extras() {
     fi
     if (( DRY_RUN )); then
         info "[dry-run] $DOTFILES/bash-scripts/make-theme-icons.sh bubblegum pink"
-        info "[dry-run] $DOTFILES/bash-scripts/make-theme-accents.sh  (every other accent + the shhhed and milo families: GTK + icon themes)"
+        info "[dry-run] $DOTFILES/bash-scripts/make-theme-accents.sh  (every other accent + shhhed, milo and sway families: GTK + icon themes)"
     else
         "$DOTFILES/bash-scripts/make-theme-icons.sh" bubblegum pink
         "$DOTFILES/bash-scripts/make-theme-accents.sh"
@@ -254,6 +254,8 @@ setup_links() {
          "$HOME/.config/zed/themes/shhhed.json"
     link "$DOTFILES/zed/themes/milo/milo.json" \
          "$HOME/.config/zed/themes/milo.json"
+    link "$DOTFILES/zed/themes/sway/sway.json" \
+         "$HOME/.config/zed/themes/sway.json"
     link "$DOTFILES/zed/themes/milo/milo-light.json" \
          "$HOME/.config/zed/themes/milo-light.json"
     # desktop.json ("Desktop Dark"/"Desktop Light", what zed/settings.json uses)

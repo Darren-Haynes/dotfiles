@@ -2,7 +2,7 @@
 # sway/toggle-theme.sh, sway/accent-picker.sh and the sway/apply-*.sh helpers.
 #
 # Three independent axes:
-#   family   bubblegum | shhhed | milo
+#   family   bubblegum | shhhed | milo | sway
 #   variant  dark | light
 #   accent   per family (see theme_accents)
 #
@@ -11,13 +11,14 @@
 # generated copy with the colours remapped by make-theme-accents.sh.
 # "mono" is the neutral accent: near-white on dark, charcoal on light.
 
-THEME_FAMILIES="bubblegum shhhed milo"
+THEME_FAMILIES="bubblegum shhhed milo sway"
 THEME_STATE_DIR="$HOME/.local/state/bubblegum"
 
 theme_accents() {
     case "$1" in
         shhhed) echo "green blue rose mono" ;;
         milo)   echo "teal blue rose mono" ;;
+        sway)   echo "blue mono" ;;
         *)      echo "pink blue green mono" ;;
     esac
 }
@@ -26,6 +27,7 @@ theme_default_accent() {
     case "$1" in
         shhhed) echo green ;;
         milo)   echo teal ;;
+        sway)   echo blue ;;
         *)      echo pink ;;
     esac
 }
@@ -34,6 +36,7 @@ theme_family_label() {
     case "$1" in
         shhhed) echo "shhhed" ;;
         milo)   echo "Milo" ;;
+        sway)   echo "Sway Spin" ;;
         *)      echo "Bubblegum" ;;
     esac
 }
@@ -65,6 +68,10 @@ accent_color() {
         milo:light:blue)        echo "#2d6ba0" ;;
         milo:light:rose)        echo "#bb4c78" ;;
         milo:light:mono)        echo "#2e2f31" ;;
+        sway:dark:blue)         echo "#2980b9" ;;
+        sway:dark:mono)         echo "#ffffff" ;;
+        sway:light:blue)        echo "#2980b9" ;;
+        sway:light:mono)        echo "#2e3440" ;;
         *) return 1 ;;
     esac
 }
@@ -152,6 +159,30 @@ theme_color() {
         milo:light:error)        echo "#c84646" ;;
         milo:light:inactive)     echo "#cdcdcd" ;;
         milo:light:critical_bg)  echo "#f3dede" ;;
+        sway:dark:bg)           echo "#2b303b" ;;
+        sway:dark:base)         echo "#3b4252" ;;
+        sway:dark:raised)       echo "#64727d" ;;
+        sway:dark:border)       echo "#64727d" ;;
+        sway:dark:hover)        echo "#434c5e" ;;
+        sway:dark:fg)           echo "#ffffff" ;;
+        sway:dark:muted)        echo "#d8dee9" ;;
+        sway:dark:dim)          echo "#a0a8b8" ;;
+        sway:dark:strong)       echo "#ffffff" ;;
+        sway:dark:error)        echo "#eb4d4b" ;;
+        sway:dark:inactive)     echo "#3b4252" ;;
+        sway:dark:critical_bg)  echo "#4c2b2b" ;;
+        sway:light:bg)          echo "#f5f5f5" ;;
+        sway:light:base)        echo "#e5e9f0" ;;
+        sway:light:raised)      echo "#d8dee9" ;;
+        sway:light:border)      echo "#c5ccd8" ;;
+        sway:light:hover)       echo "#e5e9f0" ;;
+        sway:light:fg)          echo "#2e3440" ;;
+        sway:light:muted)       echo "#4c566a" ;;
+        sway:light:dim)         echo "#7b88a0" ;;
+        sway:light:strong)      echo "#2e3440" ;;
+        sway:light:error)       echo "#c0392b" ;;
+        sway:light:inactive)    echo "#c5ccd8" ;;
+        sway:light:critical_bg) echo "#f8d7da" ;;
         *) return 1 ;;
     esac
 }

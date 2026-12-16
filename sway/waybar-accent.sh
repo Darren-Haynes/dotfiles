@@ -12,7 +12,13 @@ DOTFILES="$HOME/Dotfiles"
 
 family=$(theme_current_family)
 accent="${1:-$(theme_current_accent "$family")}"
-colour=$(accent_color "$family" dark "$accent") || colour=$(accent_color "$family" dark "$(theme_default_accent "$family")")
+if [ "$family" = sway ] && [ "$accent" = blue ]; then
+    # Fedora's stock blue is too dark against the Sway Spin slate bar.
+    colour="#88c0d0"
+else
+    colour=$(accent_color "$family" dark "$accent") ||
+        colour=$(accent_color "$family" dark "$(theme_default_accent "$family")")
+fi
 
 tmp=$(mktemp "$DOTFILES/waybar/.accent.XXXXXX")
 cat > "$tmp" <<EOF

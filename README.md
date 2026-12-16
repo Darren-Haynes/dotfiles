@@ -1,6 +1,6 @@
 # Dotfiles
 
-A Wayland-only **Fedora Sway** desktop and laptop setup, described entirely in files: compositor, bar, launcher, terminal, editors, prompts, notifications, GTK/icon themes, and a keyboard layout, all wearing one of three palettes, **Bubblegum**, **shhhed** or **Milo**, each in dark and light with switchable accents. One idempotent script rebuilds it on a fresh machine.
+A Wayland-only **Fedora Sway** desktop and laptop setup, described entirely in files: compositor, bar, launcher, terminal, editors, prompts, notifications, GTK/icon themes, and a keyboard layout, all wearing one of four palettes, **Bubblegum**, **shhhed**, **Milo**, or **Sway Spin**, each in dark and light with switchable accents. One idempotent script rebuilds it on a fresh machine.
 
 The machine is used mostly as a **headless thin-client desktop**. Sway renders to a virtual output that `wayvnc` streams to a TigerVNC client on a Mac, so the setup is designed to feel right over a remote link: no Xwayland, keyboard-first window management, and a handful of small scripts that make tiling workflows one keypress.
 
@@ -16,7 +16,7 @@ Both screenshots are the same workspace (Neovim, Thunar and a terminal) before a
 
 ## Highlights
 
-- **One palette, everywhere.** Three theme families, Bubblegum, shhhed and Milo, each in dark and light with four accents, are implemented for GTK 3/4, the XDG file-chooser portal, Colloid-derived icon folders, sway borders, dunst, rofi, waybar, foot, btop, Zed, SpeedCrunch, Brave, qutebrowser, Vim and Neovim. Family, dark/light and accent switch independently and live.
+- **One palette, everywhere.** Four theme families, Bubblegum, shhhed, Milo and Sway Spin, each in dark and light, are implemented for GTK 3/4, the XDG file-chooser portal, Colloid-derived icon folders, sway borders, dunst, rofi, waybar, foot, btop, Zed, SpeedCrunch, Brave, qutebrowser, Vim and Neovim. Family, dark/light and accent switch independently and live.
 - **One keypress flips the whole desktop** between dark and light, including icons, notifications, the file picker, and running Vim/Neovim sessions.
 - **Remote-friendly and locked down.** `wayvnc` binds to `127.0.0.1` only and is reached through an SSH tunnel, and the SSH key is unlocked once per login session.
 - **Wayland-only by design.** The install script avoids X11 packages and tools (`xsel`, `xclip`, X11 screenshot tools). `Xwayland` is present only because Fedora's sway config package hard-requires it.
@@ -71,11 +71,11 @@ flowchart LR
 
 | Axis | Values | Switch |
 |---|---|---|
-| Family | Bubblegum, shhhed, Milo | `Mod1+Shift+t` (or `toggle-theme.sh --family NAME`) |
+| Family | Bubblegum, shhhed, Milo, Sway Spin | `Mod1+Shift+t` (or `toggle-theme.sh --family NAME`) |
 | Variant | dark, light | `Mod1+Shift+d` |
-| Accent | Bubblegum: pink, blue, green, mono. shhhed: green, blue, rose, mono. Milo: teal, blue, rose, mono | `Mod1+Shift+a` (or `--accent NAME`) |
+| Accent | Bubblegum: pink, blue, green, mono. shhhed: green, blue, rose, mono. Milo: teal, blue, rose, mono. Sway Spin: blue, mono | `Mod1+Shift+a` (or `--accent NAME`) |
 
-Each family keeps its own last accent, so flipping between them restores both. The GTK themes in `themes/` are hand-written for Bubblegum only; every other combination is generated from them by recolouring each palette role (`make-theme-accents.sh`), and the folder icons by swapping Colloid's one highlight colour (`make-theme-icons.sh`). The shhhed and Milo colours come from the Zed themes in `zed/themes/shhhed/` and `zed/themes/milo/`. Milo is by [hazicy](https://github.com/hazicy/milo-theme-zed) (MIT, see `zed/themes/milo/LICENSE`); it only ships a dark variant, so its light variant is derived from it by `zed/themes/milo/derive-light.py`.
+Each family keeps its own last accent, so flipping between them restores both. The GTK themes in `themes/` are hand-written for Bubblegum only; every other combination is generated from them by recolouring each palette role (`make-theme-accents.sh`), and the folder icons by swapping Colloid's one highlight colour (`make-theme-icons.sh`). The shhhed and Milo colours come from the Zed themes in `zed/themes/shhhed/` and `zed/themes/milo/`; Sway Spin follows Fedora's stock slate, white, blue and status-colour palette.
 
 ### Window workflow
 
@@ -176,7 +176,7 @@ Dotfiles/
 | `Mod+Shift+Return`, `Mod+f`, `Mod+t` | Fullscreen scratchpads: btop, yazi, terminal |
 | `Hyper+t`, `Hyper+a`, `Hyper+z`, `Mod+Shift+z` | Foot+Zed, Foot+Brave and Zed+Brave splits, dynamic pair menu |
 | `Mod1+Shift+d` | Toggle dark / light |
-| `Mod1+Shift+t` | Pick the theme family (Bubblegum / shhhed / Milo) from a rofi menu |
+| `Mod1+Shift+t` | Pick the theme family (Bubblegum / shhhed / Milo / Sway Spin) from a rofi menu |
 | `Mod1+Shift+a` | Pick the accent colour for the current family from a rofi menu |
 | `Mod+Shift+w` | Wallpaper picker |
 | `Mod+c` | Clipboard history (cliphist + rofi) |
