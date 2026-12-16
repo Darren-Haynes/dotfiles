@@ -9,6 +9,27 @@ require("bubblegum").sync_with_system()
 
 vim.opt.number = true
 vim.opt.relativenumber = true
+vim.opt.clipboard = "unnamedplus"
+vim.opt.cursorline = true
+vim.opt.signcolumn = "yes"
+vim.opt.scrolloff = 8
+vim.opt.sidescrolloff = 8
+vim.opt.splitright = true
+vim.opt.splitbelow = true
+
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+vim.opt.incsearch = true
+vim.opt.hlsearch = true
+
+vim.opt.mouse = "a"
+vim.opt.undofile = true
+vim.opt.confirm = true
+vim.opt.wrap = false
+vim.opt.linebreak = true
+vim.opt.wildmode = "longest:full,full"
+vim.opt.updatetime = 250
+vim.opt.timeoutlen = 400
 
 vim.opt.tabstop = 4       -- width of a literal tab character
 vim.opt.shiftwidth = 4    -- indent size for >>, <<, autoindent
