@@ -142,7 +142,7 @@ install_packages() {
         xdg-desktop-portal-wlr xdg-desktop-portal-gtk gtk-update-icon-cache
         # GUI apps
         Thunar speedcrunch qt6-qtwayland
-        brave-browser
+        brave-browser qutebrowser
         # Fonts (Fira Code, Font Awesome icons for waybar, emoji)
         fira-code-fonts fontawesome-6-free-fonts fontawesome-6-brands-fonts
         google-noto-color-emoji-fonts
@@ -342,9 +342,15 @@ configure_system() {
         fi
     fi
 
-    # Brave as default browser
-    if command -v xdg-settings >/dev/null 2>&1 && [ -f /usr/share/applications/brave-browser.desktop ]; then
-        run xdg-settings set default-web-browser brave-browser.desktop || warn "could not set default browser"
+    # qutebrowser as default browser
+    if command -v xdg-settings >/dev/null 2>&1 && [ -f /usr/share/applications/qutebrowser.desktop ]; then
+        run xdg-settings set default-web-browser qutebrowser.desktop || warn "could not set default browser"
+        if command -v xdg-mime >/dev/null 2>&1; then
+            for mime_type in x-scheme-handler/http x-scheme-handler/https text/html; do
+                run xdg-mime default qutebrowser.desktop "$mime_type" \
+                    || warn "could not set qutebrowser for $mime_type"
+            done
+        fi
     fi
 
     # Bubblegum GTK/icon defaults (dark). Needs a running user session (dconf).

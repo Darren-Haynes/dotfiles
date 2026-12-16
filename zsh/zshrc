@@ -40,6 +40,7 @@ alias matcha='com.floatpane.matcha'
 export EDITOR=vim
 export VISUAL=vim
 export SUDO_EDITOR=vim
+export BROWSER=qutebrowser
 
 # Sway spin (no lightdm agent): fall back to the GNOME keyring's gcr ssh-agent
 [ -z "$SSH_AUTH_SOCK" ] && [ -S "$XDG_RUNTIME_DIR/gcr/ssh" ] \
