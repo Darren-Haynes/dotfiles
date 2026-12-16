@@ -2,6 +2,7 @@
 # Build the generated GTK3/GTK4 themes for every family + accent:
 #   Bubblegum: Blue, Green, Mono   (pink is the source theme itself in themes/)
 #   Shhhed:    Green (default), Blue, Rose, Mono
+#   Sway:      Blue (default), Mono
 # each in dark and light, into ~/.local/share/themes/. They are copies of
 # themes/Bubblegum and themes/"Bubblegum Light" with every palette colour
 # remapped (see gtk_remap_pairs in theme-palette.sh), so edit those source

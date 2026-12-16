@@ -30,6 +30,7 @@ FAMILIES = {
     "bubblegum": (["zed/themes/bubblegum/bubblegum+.json"], {"dark": "Bubblegum", "light": "Bubblegum Light"}),
     "shhhed": (["zed/themes/shhhed/shhhed.json"], {"dark": "shhhed", "light": "shhhed light"}),
     "milo": (["zed/themes/milo/milo.json", "zed/themes/milo/milo-light.json"], {"dark": "Milo", "light": "Milo Light"}),
+    "sway": (["zed/themes/sway/sway.json"], {"dark": "Sway Spin", "light": "Sway Spin Light"}),
 }
 
 # Key paths (regex, matched against the dotted path) that hold the accent colour.
@@ -51,6 +52,11 @@ ACCENT_PATHS = {
         r"text\.accent", r"icon\.accent", r"accent(\.background|\.hover|\.selected)?",
         r"border\.focused", r"(panel|pane)\.focused_border", r"tab\.active_border",
         r"editor\.document_highlight\.bracket_background", r"players\.0\.background",
+    ],
+    "sway": [
+        r"text\.accent", r"icon\.accent", r"border\.(focused|selected)",
+        r"link_text", r"panel\.focused_border",
+        r"syntax\.(keyword|function)\.color",
     ],
 }
 # Only one entry of these lists holds the accent: shhhed has it at index 5 of

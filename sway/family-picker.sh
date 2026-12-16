@@ -1,5 +1,5 @@
 #!/bin/bash
-# Pick the theme family (Bubblegum / shhhed / Milo) from a rofi menu. The choice is
+# Pick the theme family (Bubblegum / shhhed / Milo / Sway Spin) from a rofi menu. The choice is
 # applied live by toggle-theme.sh --family; dark/light and each family's own
 # accent are kept.
 
