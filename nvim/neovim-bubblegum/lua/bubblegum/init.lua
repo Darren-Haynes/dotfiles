@@ -17,15 +17,19 @@ local terminal = {
     "#686e76", "#e39b9b", "#aad9b4", "#e5ca88", "#9dc9ed", "#ceb9e2", "#8dd4ce", "#ffffff" },
   milo_light = { "#3c3d3f", "#c84646", "#396c44", "#7d5f18", "#356c9e", "#7f5ea3", "#24726c", "#666a72",
     "#6a7079", "#b54d4d", "#386241", "#6d5720", "#366388", "#705689", "#296761", "#474c53" },
-  sway_dark = { "#2b303b", "#eb4d4b", "#2ecc71", "#f1c40f", "#2980b9", "#9b59b6", "#1abc9c", "#d8dee9",
-    "#64727d", "#eb4d4b", "#2ecc71", "#f1c40f", "#2980b9", "#9b59b6", "#1abc9c", "#ffffff" },
-  sway_light = { "#2e3440", "#c0392b", "#27ae60", "#d68910", "#2980b9", "#8e44ad", "#16a085", "#4c566a",
-    "#7b88a0", "#c0392b", "#27ae60", "#d68910", "#2980b9", "#8e44ad", "#16a085", "#2e3440" },
+  sway_dark = { "#2b303b", "#eb4d4b", "#2ecc71", "#f1c40f", "#88c0d0", "#9b59b6", "#1abc9c", "#d8dee9",
+    "#64727d", "#eb4d4b", "#2ecc71", "#f1c40f", "#88c0d0", "#9b59b6", "#1abc9c", "#ffffff" },
+  sway_light = { "#2e3440", "#c0392b", "#27ae60", "#d68910", "#2d6078", "#8e44ad", "#16a085", "#4c566a",
+    "#7b88a0", "#c0392b", "#27ae60", "#d68910", "#2d6078", "#8e44ad", "#16a085", "#2e3440" },
+  apathy_dark = { "#031a16", "#3e9688", "#883e96", "#96883e", "#3e7996", "#963e4c", "#4c963e", "#81b5ac",
+    "#2b685e", "#3e9688", "#883e96", "#96883e", "#3e7996", "#963e4c", "#4c963e", "#d2e7e4" },
+  apathy_light = { "#163b35", "#7d3040", "#6f3278", "#756a2d", "#2d6078", "#78313e", "#3c7431", "#35635b",
+    "#527d75", "#7d3040", "#6f3278", "#756a2d", "#2d6078", "#78313e", "#3c7431", "#163b35" },
 }
 
-local families = { bubblegum = true, shhhed = true, milo = true, sway = true }
+local families = { bubblegum = true, shhhed = true, milo = true, sway = true, apathy = true }
 
---- Active theme family: "bubblegum" (default), "shhhed", "milo" or "sway", read from the
+--- Active theme family: "bubblegum" (default), "shhhed", "milo", "sway" or "apathy", read from the
 --- state file written by the theme toggle.
 function M.read_family()
   local f = io.open(vim.fn.expand("~/.local/state/bubblegum/family"), "r")

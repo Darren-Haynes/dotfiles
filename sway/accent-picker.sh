@@ -16,7 +16,7 @@ entries=""
 selected=0
 i=0
 for accent in $accents; do
-    colour=$(accent_color "$family" dark "$accent")   # the menu itself is always dark
+    colour=$(theme_ui_accent "$family" dark "$accent")   # the menu itself is always dark
     mark="  "
     [ "$accent" = "$current" ] && { mark="✓ "; selected=$i; }
     entries+="<span foreground='${colour}'>●●●</span>  ${mark}${accent^}\n"

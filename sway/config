@@ -71,10 +71,10 @@ include ~/.local/state/bubblegum/sway-colors.conf
 # generated pieces (btop, Zed, dunst, rofi, foot, ...) always match it.
 exec ~/Dotfiles/sway/toggle-theme.sh --apply
 
-# Theme: family (Bubblegum / shhhed / Milo / Sway Spin) x dark/light x accent. toggle-theme.sh
+# Theme: family (Bubblegum / shhhed / Milo / Sway Spin / Base16 Apathy) x dark/light x accent. toggle-theme.sh
 # applies it everywhere (GTK, icons, sway, waybar, rofi, dunst, foot, btop, Zed, ...).
 bindsym Mod1+Shift+d exec ~/Dotfiles/sway/toggle-theme.sh
-# Theme family picker (Bubblegum / shhhed / Milo / Sway Spin)
+# Theme family picker (Bubblegum / shhhed / Milo / Sway Spin / Base16 Apathy)
 bindsym Mod1+Shift+t exec ~/Dotfiles/sway/family-picker.sh
 # Accent colour picker for the current family
 bindsym Mod1+Shift+a exec ~/Dotfiles/sway/accent-picker.sh

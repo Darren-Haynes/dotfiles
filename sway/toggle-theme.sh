@@ -1,7 +1,7 @@
 #!/bin/bash
-# Desktop theme switcher: family (Bubblegum / shhhed / Milo / Sway Spin) x variant (dark / light) x accent.
+# Desktop theme switcher: family (Bubblegum / shhhed / Milo / Sway Spin / Base16 Apathy) x variant (dark / light) x accent.
 #   toggle-theme.sh                  flip dark <-> light, keeping family and accent
-#   toggle-theme.sh --family NAME    switch family (bubblegum | shhhed | milo | sway); each family
+#   toggle-theme.sh --family NAME    switch family (bubblegum | shhhed | milo | sway | apathy); each family
 #                                    remembers its own accent
 #   toggle-theme.sh --accent NAME    switch accent within the current family
 #   toggle-theme.sh --apply          re-apply the saved selection (e.g. at login)
