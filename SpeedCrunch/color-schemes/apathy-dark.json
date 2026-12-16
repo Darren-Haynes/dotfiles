@@ -1,0 +1,15 @@
+{
+    "cursor": "#81b5ac",
+    "number": "#d2e7e4",
+    "parens": "#5f9c92",
+    "result": "#81b5ac",
+    "comment": "#2b685e",
+    "matched": "#d7ba7d",
+    "function": "#81b5ac",
+    "operator": "#81b5ac",
+    "variable": "#d2e7e4",
+    "scrollbar": "#2b685e",
+    "separator": "#5f9c92",
+    "background": "#031a16",
+    "editorbackground": "#0b342d"
+}

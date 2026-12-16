@@ -110,9 +110,14 @@ pkill -SIGUSR2 -x waybar 2>/dev/null
 "$DOTFILES/sway/apply-brave-theme.sh" "$family" "$variant"
 
 # SpeedCrunch rewrites its ini on exit, so only touch it while it is closed.
-if ! pgrep -x speedcrunch >/dev/null 2>&1; then
-    sc_ini="$HOME/.config/SpeedCrunch/SpeedCrunch.ini"
-    [ -f "$sc_ini" ] && sed -i "s/^Display\\\\ColorSchemeName=.*/Display\\\\ColorSchemeName=${family}-${variant}/" "$sc_ini"
+sc_scheme="${family}-${variant}"
+sc_ini="$HOME/.config/SpeedCrunch/SpeedCrunch.ini"
+sc_scheme_file="$HOME/.local/share/SpeedCrunch/color-schemes/${sc_scheme}.json"
+sc_running=0
+if pgrep -x speedcrunch >/dev/null 2>&1; then
+    sc_running=1
+elif [ -f "$sc_ini" ] && [ -f "$sc_scheme_file" ]; then
+    sed -i "s/^Display\\\\ColorSchemeName=.*/Display\\\\ColorSchemeName=${sc_scheme}/" "$sc_ini"
 fi
 
 # nvim re-reads the colour-scheme and family on SIGUSR1 (neovim-bubblegum plugin);
@@ -126,4 +131,8 @@ systemctl --user set-environment GTK_THEME="$gtk_theme"
 dbus-update-activation-environment --systemd GTK_THEME="$gtk_theme"
 systemctl --user restart xdg-desktop-portal-gtk >/dev/null 2>&1
 
-[ "$1" = --apply ] || notify-send -t 2500 -i "$notify_icon" "$label theme" "$variant / $accent  ($gtk_theme)" 2>/dev/null
+if [ "$1" != --apply ]; then
+    message="$variant / $accent  ($gtk_theme)"
+    [ "$sc_running" -eq 1 ] && message="$message; SpeedCrunch updates on restart"
+    notify-send -t 2500 -i "$notify_icon" "$label theme" "$message" 2>/dev/null
+fi
