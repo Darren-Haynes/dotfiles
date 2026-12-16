@@ -1,4 +1,8 @@
 {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://speedcrunch.org/schemas/theme-v1.schema.json",
+    "name": "Milo Dark",
+    "version": "1",
     "cursor": "#79c6c0",
     "number": "#d6dae0",
     "parens": "#858c95",

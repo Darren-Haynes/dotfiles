@@ -1,4 +1,8 @@
 {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://speedcrunch.org/schemas/theme-v1.schema.json",
+    "name": "Milo Light",
+    "version": "1",
     "cursor": "#24726c",
     "number": "#3c3d3f",
     "parens": "#71767e",
