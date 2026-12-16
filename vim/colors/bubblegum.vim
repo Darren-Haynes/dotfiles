@@ -12,7 +12,7 @@ set termguicolors
 function! s:ReadFamily() abort
   let l:f = expand('~/.local/state/bubblegum/family')
   let l:v = filereadable(l:f) ? get(readfile(l:f, '', 1), 0, '') : ''
-  return index(['shhhed', 'milo', 'sway'], trim(l:v)) >= 0 ? trim(l:v) : 'bubblegum'
+  return index(['shhhed', 'milo', 'sway', 'apathy'], trim(l:v)) >= 0 ? trim(l:v) : 'bubblegum'
 endfunction
 let s:family = s:ReadFamily()
 let g:bubblegum_family = s:family
@@ -56,7 +56,7 @@ elseif s:family ==# 'sway' && &background ==# 'light'
     \ 'bg_visual': '#c5ccd8', 'bg_search': '#f1e4b8', 'border': '#c5ccd8', 'guide': '#c5ccd8',
     \ 'fg': '#2e3440', 'text': '#2e3440', 'variable': '#4c566a', 'comment': '#7b88a0',
     \ 'line_nr': '#7b88a0', 'line_nr_active': '#2e3440', 'punct': '#4c566a',
-    \ 'pink': '#2980b9', 'func': '#16a085', 'blue': '#2980b9', 'cyan': '#16a085', 'purple': '#8e44ad',
+    \ 'pink': '#2d6078', 'func': '#16a085', 'blue': '#2d6078', 'cyan': '#16a085', 'purple': '#8e44ad',
     \ 'green': '#27ae60', 'string': '#27ae60', 'constant': '#d68910', 'number': '#d68910',
     \ 'red': '#c0392b', 'orange': '#d68910', 'teal': '#16a085',
     \ 'diff_add': '#d8eedf', 'diff_delete': '#f8d7da', 'diff_change': '#f5edcf',
@@ -67,11 +67,33 @@ elseif s:family ==# 'sway'
     \ 'bg_visual': '#64727d', 'bg_search': '#5b4b2f', 'border': '#64727d', 'guide': '#64727d',
     \ 'fg': '#ffffff', 'text': '#ffffff', 'variable': '#d8dee9', 'comment': '#a0a8b8',
     \ 'line_nr': '#a0a8b8', 'line_nr_active': '#ffffff', 'punct': '#d8dee9',
-    \ 'pink': '#2980b9', 'func': '#1abc9c', 'blue': '#2980b9', 'cyan': '#1abc9c', 'purple': '#9b59b6',
+    \ 'pink': '#88c0d0', 'func': '#1abc9c', 'blue': '#88c0d0', 'cyan': '#1abc9c', 'purple': '#9b59b6',
     \ 'green': '#2ecc71', 'string': '#2ecc71', 'constant': '#f1c40f', 'number': '#f1c40f',
     \ 'red': '#eb4d4b', 'orange': '#f1c40f', 'teal': '#1abc9c',
     \ 'diff_add': '#304b3d', 'diff_delete': '#4c2b2b', 'diff_change': '#4a4430',
     \ 'diff_text': '#5b4b2f', 'error_bg': '#4c2b2b', 'warn_bg': '#4a4430'}
+elseif s:family ==# 'apathy' && &background ==# 'light'
+  let s:p = {
+    \ 'bg': '#eef7f5', 'bg_dark': '#dcece8', 'bg_alt': '#dcece8', 'bg_float': '#c9e0db',
+    \ 'bg_visual': '#a7cec8', 'bg_search': '#c7c9e6', 'border': '#a7cec8', 'guide': '#a7cec8',
+    \ 'fg': '#163b35', 'text': '#163b35', 'variable': '#35635b', 'comment': '#527d75',
+    \ 'line_nr': '#527d75', 'line_nr_active': '#163b35', 'punct': '#35635b',
+    \ 'pink': '#2d766b', 'func': '#3c7431', 'blue': '#2d6078', 'cyan': '#3c7431', 'purple': '#6f3278',
+    \ 'green': '#3c7431', 'string': '#3c7431', 'constant': '#756a2d', 'number': '#756a2d',
+    \ 'red': '#7d3040', 'orange': '#756a2d', 'teal': '#2d766b',
+    \ 'diff_add': '#d5eadf', 'diff_delete': '#f2dce1', 'diff_change': '#e7e7c9',
+    \ 'diff_text': '#c7c9e6', 'error_bg': '#f2dce1', 'warn_bg': '#e7e7c9'}
+elseif s:family ==# 'apathy'
+  let s:p = {
+    \ 'bg': '#031a16', 'bg_dark': '#02120f', 'bg_alt': '#0b342d', 'bg_float': '#0b342d',
+    \ 'bg_visual': '#184e45', 'bg_search': '#3e4c96', 'border': '#2b685e', 'guide': '#2b685e',
+    \ 'fg': '#d2e7e4', 'text': '#d2e7e4', 'variable': '#a7cec8', 'comment': '#5f9c92',
+    \ 'line_nr': '#5f9c92', 'line_nr_active': '#a7cec8', 'punct': '#81b5ac',
+    \ 'pink': '#3e9688', 'func': '#3e965b', 'blue': '#3e7996', 'cyan': '#3e965b', 'purple': '#883e96',
+    \ 'green': '#4c963e', 'string': '#4c963e', 'constant': '#96883e', 'number': '#96883e',
+    \ 'red': '#963e4c', 'orange': '#96883e', 'teal': '#3e9688',
+    \ 'diff_add': '#173b32', 'diff_delete': '#321d24', 'diff_change': '#30351f',
+    \ 'diff_text': '#3e4c96', 'error_bg': '#321d24', 'warn_bg': '#30351f'}
 elseif s:family ==# 'shhhed'
   let s:p = {
     \ 'bg': '#1e1e22', 'bg_dark': '#17171a', 'bg_alt': '#232328', 'bg_float': '#26262b',
@@ -227,11 +249,17 @@ elseif s:family ==# 'milo'
   let g:terminal_ansi_colors = ['#151515', '#d88989', '#9acda5', '#d9ba73', '#8ebbe4', '#bda7d5', '#79c6c0', '#d6dae0',
         \ '#686e76', '#e39b9b', '#aad9b4', '#e5ca88', '#9dc9ed', '#ceb9e2', '#8dd4ce', '#ffffff']
 elseif s:family ==# 'sway' && &background ==# 'light'
-  let g:terminal_ansi_colors = ['#2e3440', '#c0392b', '#27ae60', '#d68910', '#2980b9', '#8e44ad', '#16a085', '#4c566a',
-        \ '#7b88a0', '#c0392b', '#27ae60', '#d68910', '#2980b9', '#8e44ad', '#16a085', '#2e3440']
+  let g:terminal_ansi_colors = ['#2e3440', '#c0392b', '#27ae60', '#d68910', '#2d6078', '#8e44ad', '#16a085', '#4c566a',
+        \ '#7b88a0', '#c0392b', '#27ae60', '#d68910', '#2d6078', '#8e44ad', '#16a085', '#2e3440']
 elseif s:family ==# 'sway'
-  let g:terminal_ansi_colors = ['#2b303b', '#eb4d4b', '#2ecc71', '#f1c40f', '#2980b9', '#9b59b6', '#1abc9c', '#d8dee9',
-        \ '#64727d', '#eb4d4b', '#2ecc71', '#f1c40f', '#2980b9', '#9b59b6', '#1abc9c', '#ffffff']
+  let g:terminal_ansi_colors = ['#2b303b', '#eb4d4b', '#2ecc71', '#f1c40f', '#88c0d0', '#9b59b6', '#1abc9c', '#d8dee9',
+        \ '#64727d', '#eb4d4b', '#2ecc71', '#f1c40f', '#88c0d0', '#9b59b6', '#1abc9c', '#ffffff']
+elseif s:family ==# 'apathy' && &background ==# 'light'
+  let g:terminal_ansi_colors = ['#163b35', '#7d3040', '#6f3278', '#756a2d', '#2d6078', '#78313e', '#3c7431', '#35635b',
+        \ '#527d75', '#7d3040', '#6f3278', '#756a2d', '#2d6078', '#78313e', '#3c7431', '#163b35']
+elseif s:family ==# 'apathy'
+  let g:terminal_ansi_colors = ['#031a16', '#3e9688', '#883e96', '#96883e', '#3e7996', '#963e4c', '#4c963e', '#81b5ac',
+        \ '#2b685e', '#3e9688', '#883e96', '#96883e', '#3e7996', '#963e4c', '#4c963e', '#d2e7e4']
 elseif s:family ==# 'shhhed'
   let g:terminal_ansi_colors = ['#27272c', '#c97279', '#7db277', '#c8a050', '#729bcf', '#a088ac', '#60b1b1', '#c8c8cc',
         \ '#49494e', '#e08088', '#88c880', '#d8b068', '#90bce0', '#b898d8', '#80d0cc', '#dadadf']

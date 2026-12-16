@@ -16,9 +16,10 @@ OUT="$THEME_STATE_DIR/qutebrowser-colors.py"
 mkdir -p "$THEME_STATE_DIR"
 
 c() { theme_color "$family" "$variant" "$1"; }
-A=$(accent_color "$family" "$variant" "$accent") || { echo "unknown theme '$family/$variant/$accent'" >&2; exit 1; }
+A=$(theme_ui_accent "$family" "$variant" "$accent") || { echo "unknown theme '$family/$variant/$accent'" >&2; exit 1; }
 BG=$(c bg); BASE=$(c base); RAISED=$(c raised); BORDER=$(c border); HOVER=$(c hover)
 FG=$(c fg); MUTED=$(c muted); DIM=$(c dim); STRONG=$(c strong); ERR=$(c error)
+[ "$family:$variant:$accent" = "sway:dark:blue" ] && RAISED="$BASE"
 
 tmp=$(mktemp "$THEME_STATE_DIR/qutebrowser.XXXXXX")
 cat > "$tmp" <<EOF

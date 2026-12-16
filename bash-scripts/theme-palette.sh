@@ -2,7 +2,7 @@
 # sway/toggle-theme.sh, sway/accent-picker.sh and the sway/apply-*.sh helpers.
 #
 # Three independent axes:
-#   family   bubblegum | shhhed | milo | sway
+#   family   bubblegum | shhhed | milo | sway | apathy
 #   variant  dark | light
 #   accent   per family (see theme_accents)
 #
@@ -11,7 +11,7 @@
 # generated copy with the colours remapped by make-theme-accents.sh.
 # "mono" is the neutral accent: near-white on dark, charcoal on light.
 
-THEME_FAMILIES="bubblegum shhhed milo sway"
+THEME_FAMILIES="bubblegum shhhed milo sway apathy"
 THEME_STATE_DIR="$HOME/.local/state/bubblegum"
 
 theme_accents() {
@@ -19,6 +19,7 @@ theme_accents() {
         shhhed) echo "green blue rose mono" ;;
         milo)   echo "teal blue rose mono" ;;
         sway)   echo "blue mono" ;;
+        apathy) echo "teal blue mono" ;;
         *)      echo "pink blue green mono" ;;
     esac
 }
@@ -28,6 +29,7 @@ theme_default_accent() {
         shhhed) echo green ;;
         milo)   echo teal ;;
         sway)   echo blue ;;
+        apathy) echo teal ;;
         *)      echo pink ;;
     esac
 }
@@ -37,6 +39,7 @@ theme_family_label() {
         shhhed) echo "shhhed" ;;
         milo)   echo "Milo" ;;
         sway)   echo "Sway Spin" ;;
+        apathy) echo "Base16 Apathy" ;;
         *)      echo "Bubblegum" ;;
     esac
 }
@@ -72,7 +75,26 @@ accent_color() {
         sway:dark:mono)         echo "#ffffff" ;;
         sway:light:blue)        echo "#2980b9" ;;
         sway:light:mono)        echo "#2e3440" ;;
+        apathy:dark:teal)       echo "#3e9688" ;;
+        apathy:dark:blue)       echo "#3e7996" ;;
+        apathy:dark:mono)       echo "#a7cec8" ;;
+        apathy:light:teal)      echo "#2d766b" ;;
+        apathy:light:blue)      echo "#2d6078" ;;
+        apathy:light:mono)      echo "#365c57" ;;
         *) return 1 ;;
+    esac
+}
+
+# theme_ui_accent <family> <dark|light> <accent> -> contrast-adjusted UI accent
+# Used where accent text sits on a raised/module background rather than the
+# general window background.
+theme_ui_accent() {
+    case "$1:$2:$3" in
+        sway:dark:blue)   echo "#88c0d0" ;;
+        sway:light:blue)  echo "#2d6078" ;;
+        apathy:dark:teal) echo "#81b5ac" ;;
+        apathy:light:teal) echo "#2d766b" ;;
+        *) accent_color "$1" "$2" "$3" ;;
     esac
 }
 
@@ -183,6 +205,30 @@ theme_color() {
         sway:light:error)       echo "#c0392b" ;;
         sway:light:inactive)    echo "#c5ccd8" ;;
         sway:light:critical_bg) echo "#f8d7da" ;;
+        apathy:dark:bg)           echo "#031a16" ;;
+        apathy:dark:base)         echo "#0b342d" ;;
+        apathy:dark:raised)       echo "#184e45" ;;
+        apathy:dark:border)       echo "#2b685e" ;;
+        apathy:dark:hover)        echo "#184e45" ;;
+        apathy:dark:fg)           echo "#d2e7e4" ;;
+        apathy:dark:muted)        echo "#81b5ac" ;;
+        apathy:dark:dim)          echo "#5f9c92" ;;
+        apathy:dark:strong)       echo "#d2e7e4" ;;
+        apathy:dark:error)        echo "#963e4c" ;;
+        apathy:dark:inactive)     echo "#0b342d" ;;
+        apathy:dark:critical_bg)  echo "#321d24" ;;
+        apathy:light:bg)          echo "#eef7f5" ;;
+        apathy:light:base)        echo "#dcece8" ;;
+        apathy:light:raised)      echo "#c9e0db" ;;
+        apathy:light:border)      echo "#a7cec8" ;;
+        apathy:light:hover)       echo "#c9e0db" ;;
+        apathy:light:fg)          echo "#163b35" ;;
+        apathy:light:muted)       echo "#35635b" ;;
+        apathy:light:dim)         echo "#527d75" ;;
+        apathy:light:strong)      echo "#163b35" ;;
+        apathy:light:error)       echo "#7d3040" ;;
+        apathy:light:inactive)    echo "#a7cec8" ;;
+        apathy:light:critical_bg) echo "#f2dce1" ;;
         *) return 1 ;;
     esac
 }

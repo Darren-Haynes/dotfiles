@@ -31,6 +31,7 @@ FAMILIES = {
     "shhhed": (["zed/themes/shhhed/shhhed.json"], {"dark": "shhhed", "light": "shhhed light"}),
     "milo": (["zed/themes/milo/milo.json", "zed/themes/milo/milo-light.json"], {"dark": "Milo", "light": "Milo Light"}),
     "sway": (["zed/themes/sway/sway.json"], {"dark": "Sway Spin", "light": "Sway Spin Light"}),
+    "apathy": (["zed/themes/apathy/apathy.json"], {"dark": "Base16 Apathy", "light": "Base16 Apathy Light"}),
 }
 
 # Key paths (regex, matched against the dotted path) that hold the accent colour.
@@ -54,6 +55,11 @@ ACCENT_PATHS = {
         r"editor\.document_highlight\.bracket_background", r"players\.0\.background",
     ],
     "sway": [
+        r"text\.accent", r"icon\.accent", r"border\.(focused|selected)",
+        r"link_text", r"panel\.focused_border",
+        r"syntax\.(keyword|function)\.color",
+    ],
+    "apathy": [
         r"text\.accent", r"icon\.accent", r"border\.(focused|selected)",
         r"link_text", r"panel\.focused_border",
         r"syntax\.(keyword|function)\.color",
@@ -114,8 +120,8 @@ def main():
     themes = []
     for variant, label in (("dark", "Desktop Dark"), ("light", "Desktop Light")):
         theme = json.loads(json.dumps(by_name[names[variant]]))
-        orig = sh(f"accent_color {family} {variant} {default}").lower()
-        new = sh(f"accent_color {family} {variant} {accent}").lower()
+        orig = sh(f"theme_ui_accent {family} {variant} {default}").lower()
+        new = sh(f"theme_ui_accent {family} {variant} {accent}").lower()
         theme["name"] = label
         if accent != default:
             hover = adjust(new, 0.18 if variant == "dark" else -0.22)

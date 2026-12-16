@@ -13,8 +13,8 @@ DOTFILES="$HOME/Dotfiles"
 . "$DOTFILES/bash-scripts/theme-palette.sh"
 
 family="$1"; variant="$2"; accent="$3"
-accent_hex=$(accent_color "$family" "$variant" "$accent") || exit 1
-dark_accent=$(accent_color "$family" dark "$accent")
+accent_hex=$(theme_ui_accent "$family" "$variant" "$accent") || exit 1
+dark_accent=$(theme_ui_accent "$family" dark "$accent")
 
 inactive=$(theme_color "$family" "$variant" inactive)
 raised=$(theme_color "$family" dark raised)
