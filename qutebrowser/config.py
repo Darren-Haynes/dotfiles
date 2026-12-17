@@ -12,3 +12,10 @@ if os.path.exists(_theme):
 # Tab bar text is 2pt larger than the 10pt default.
 c.fonts.tabs.selected = '12pt default_family'
 c.fonts.tabs.unselected = '12pt default_family'
+
+# Use Brave Search for address-bar searches and new tabs.
+c.url.searchengines = {
+    'DEFAULT': 'https://search.brave.com/search?q={}',
+}
+c.url.default_page = 'https://search.brave.com/'
+c.url.start_pages = ['https://search.brave.com/']
