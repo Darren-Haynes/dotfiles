@@ -234,6 +234,8 @@ setup_links() {
     done
     link "$DOTFILES/brave/brave-browser.desktop" \
          "$HOME/.local/share/applications/brave-browser.desktop"
+    link "$DOTFILES/qutebrowser/org.qutebrowser.qutebrowser.desktop" \
+         "$HOME/.local/share/applications/org.qutebrowser.qutebrowser.desktop"
 
     # Per-machine sway outputs: laptop = physical screen, desktop = headless VNC
     # canvas. Override with HOST_PROFILE=desktop|laptop; default is laptop when a
@@ -350,11 +352,12 @@ configure_system() {
     fi
 
     # qutebrowser as default browser
-    if command -v xdg-settings >/dev/null 2>&1 && [ -f /usr/share/applications/qutebrowser.desktop ]; then
-        run xdg-settings set default-web-browser qutebrowser.desktop || warn "could not set default browser"
+    local qutebrowser_desktop=org.qutebrowser.qutebrowser.desktop
+    if command -v xdg-settings >/dev/null 2>&1 && [ -f "/usr/share/applications/$qutebrowser_desktop" ]; then
+        run xdg-settings set default-web-browser "$qutebrowser_desktop" || warn "could not set default browser"
         if command -v xdg-mime >/dev/null 2>&1; then
             for mime_type in x-scheme-handler/http x-scheme-handler/https text/html; do
-                run xdg-mime default qutebrowser.desktop "$mime_type" \
+                run xdg-mime default "$qutebrowser_desktop" "$mime_type" \
                     || warn "could not set qutebrowser for $mime_type"
             done
         fi
