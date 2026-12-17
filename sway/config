@@ -85,17 +85,6 @@ bindsym Mod1+Shift+a exec ~/Dotfiles/sway/accent-picker.sh
 bindsym $mod+i exec ~/Dotfiles/sway/screenshot-menu.sh
 bindsym Ctrl+Mod1+Mod4+g exec ~/Dotfiles/bash-scripts/toggle_gaps_sway.sh
 
-# ==============================================================================
-# Interactive GUI Screenshot & Save Engine Matrix (grimshot + swappy)
-# ==============================================================================
-# 1. Super + Mod4 + a -> Snapshot interactive target area and edit
-bindsym Ctrl+Shift+$mod+a exec grimshot save area - | swappy -f -
-# 2. Super + Mod4 + s -> Snapshot entire active screen output and edit
-bindsym Ctrl+Shift+$mod+s exec grimshot save output - | swappy -f -
-# 3. Super + Mod4 + w -> Snapshot focused tiling window container and edit
-bindsym Ctrl+Shift+$mod+w exec grimshot save active - | swappy -f -
-# Automatically format the swappy overlay framework beautifully
-for_window [app_id="swappy"] floating enable, resize set width 70 ppt height 75 ppt, move position center
 # In sway config
 bindsym $mod+Shift+r exec ~/Dotfiles/sway/screen-recorder-toggle.sh
 bindsym $mod+Shift+w exec ~/Dotfiles/sway/wallpaper-picker.sh
