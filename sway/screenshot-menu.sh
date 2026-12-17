@@ -8,7 +8,10 @@ choice=$(
         'Copy active window' \
         'Save selected area' \
         'Save active output' \
-        'Save active window' |
+        'Save active window' \
+        'Edit selected area' \
+        'Edit active output' \
+        'Edit active window' |
         rofi -dmenu -i -p 'Screenshot' -theme bubblegum
 )
 
@@ -38,5 +41,14 @@ case "$choice" in
     'Save active window')
         mkdir -p "$HOME/Pictures/Screenshots"
         grimshot --notify save active "$HOME/Pictures/Screenshots/$(date +%F_%H-%M-%S).png"
+        ;;
+    'Edit selected area')
+        grimshot save area - | swappy -f -
+        ;;
+    'Edit active output')
+        grimshot save output - | swappy -f -
+        ;;
+    'Edit active window')
+        grimshot save active - | swappy -f -
         ;;
 esac

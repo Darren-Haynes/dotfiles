@@ -80,7 +80,7 @@ bindsym Mod1+Shift+t exec ~/Dotfiles/sway/family-picker.sh
 bindsym Mod1+Shift+a exec ~/Dotfiles/sway/accent-picker.sh
 
 # ==============================================================================
-# Screenshot menu (grimshot + clipboard/save actions)
+# Screenshot menu (grimshot clipboard/save/edit actions)
 # ==============================================================================
 bindsym $mod+i exec ~/Dotfiles/sway/screenshot-menu.sh
 bindsym Ctrl+Mod1+Mod4+g exec ~/Dotfiles/bash-scripts/toggle_gaps_sway.sh
