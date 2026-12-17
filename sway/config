@@ -105,6 +105,7 @@ bindsym Ctrl+Mod1+Mod4+equal floating enable, resize set width 60 ppt height 80 
 # Declarative Window Capture Matrix
 assign [app_id="foot-main"]     $ws1
 assign [app_id="brave-browser"] $ws2
+assign [app_id="org.qutebrowser.qutebrowser"] $ws2
 assign [app_id="dev.zed.Zed"]    $ws3
 
 # Boot-Time Sequencer Loop
