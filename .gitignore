@@ -14,3 +14,4 @@ brave/brave-theme-*/Cached Theme.pak
 sway/host.conf
 qutebrowser/autoconfig.yml
 /tmux/plugins/
+/tmux/resurrect/
