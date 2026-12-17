@@ -214,6 +214,7 @@ install_extras() {
 setup_links() {
     log "Creating directories"
     run mkdir -p "$HOME/.config" "$HOME/.local/bin" \
+        "$HOME/.local/share/applications" \
         "$HOME/Pictures/Wallpaper" "$HOME/Pictures/Screenshots" "$HOME/Videos"
 
     # Bundled wallpapers are copied (never overwritten) so you can add your own.
@@ -231,6 +232,8 @@ setup_links() {
     for d in sway waybar foot rofi btop yazi swappy nvim qutebrowser; do
         link "$DOTFILES/$d" "$HOME/.config/$d"
     done
+    link "$DOTFILES/brave/brave-browser.desktop" \
+         "$HOME/.local/share/applications/brave-browser.desktop"
 
     # Per-machine sway outputs: laptop = physical screen, desktop = headless VNC
     # canvas. Override with HOST_PROFILE=desktop|laptop; default is laptop when a
