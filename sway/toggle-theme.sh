@@ -93,6 +93,9 @@ pkill -SIGUSR2 -x waybar 2>/dev/null
 # recoloured live with OSC escape sequences.
 "$DOTFILES/sway/apply-foot-colors.sh" "$family" "$variant" "$accent"
 
+# tmux: update the status bar and pane styling for new and running sessions.
+"$DOTFILES/sway/apply-tmux-theme.sh" "$family" "$variant" "$accent"
+
 # qutebrowser: colour file sourced by qutebrowser/config.py; a running
 # instance reloads its config immediately.
 "$DOTFILES/sway/apply-qutebrowser-colors.sh" "$family" "$variant" "$accent"
