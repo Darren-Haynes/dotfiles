@@ -20,6 +20,7 @@ DOTFILES="$HOME/Dotfiles"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 DRY_RUN=0
 LINKS_ONLY=0
+NEED_REBOOT=0
 
 for arg in "$@"; do
     case "$arg" in
@@ -326,7 +327,7 @@ configure_system() {
     # Waybar camera switch (sway/camera-toggle.sh): allow loading/unloading the
     # uvcvideo driver without a password. Only these two exact commands.
     local rule=/etc/sudoers.d/camera-toggle
-    if grep -qs '^0e$' /sys/bus/usb/devices/*/bInterfaceClass && [ ! -f "$rule" ]; then
+    if grep -qs '^0e$' /sys/bus/usb/devices/*/bInterfaceClass && ! sudo test -f "$rule"; then
         info "allowing passwordless 'modprobe [-r] uvcvideo' for the camera switch"
         if (( DRY_RUN )); then
             info "[dry-run] install $rule (checked with visudo)"
@@ -339,6 +340,30 @@ configure_system() {
                 warn "sudoers rule failed validation; camera switch will not work"
             fi
             rm -f "$tmp"
+        fi
+    fi
+
+    # Laptop with a hybrid NVIDIA GPU and no proprietary driver: keep nouveau off
+    # and let the kernel power the unbound GPU down. nouveau (GSP) can fail a
+    # runtime suspend (-22), after which the GPU stays on and drains the battery.
+    # An unbound PCI device keeps runtime PM disabled unless told otherwise, hence
+    # the udev rule. Remove both files (and rebuild the initramfs) to undo.
+    local nv_blacklist=/etc/modprobe.d/blacklist-nouveau.conf
+    local nv_udev=/etc/udev/rules.d/80-nvidia-dgpu-runtime-pm.rules
+    if compgen -G "/sys/class/power_supply/BAT*" >/dev/null \
+       && lspci -nn 2>/dev/null | grep -qE '\[030[02]00\]: NVIDIA|NVIDIA.*\[10de:' \
+       && ! rpm -q akmod-nvidia xorg-x11-drv-nvidia >/dev/null 2>&1 \
+       && { [ ! -f "$nv_blacklist" ] || [ ! -f "$nv_udev" ]; }; then
+        info "disabling nouveau and enabling runtime power management for the NVIDIA GPU"
+        if (( DRY_RUN )); then
+            info "[dry-run] install $nv_blacklist and $nv_udev, then rebuild the initramfs"
+        else
+            printf '# Installed by Dotfiles/install.sh: keep the hybrid NVIDIA GPU powered off.\nblacklist nouveau\n' \
+                | sudo tee "$nv_blacklist" >/dev/null
+            printf '# Installed by Dotfiles/install.sh: runtime PM for an NVIDIA GPU with no driver bound.\nACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x03[02]*", ATTR{power/control}="auto"\n' \
+                | sudo tee "$nv_udev" >/dev/null
+            sudo dracut --force --regenerate-all || warn "initramfs rebuild failed; run: sudo dracut --force --regenerate-all"
+            NEED_REBOOT=1
         fi
     fi
 
@@ -406,6 +431,9 @@ post_notes() {
     5. Remote desktop (desktop profile only): wayvnc listens on 127.0.0.1:5900. To reach it over an SSH
          tunnel, enable sshd yourself:  sudo systemctl enable --now sshd
 EOF
+    if (( NEED_REBOOT )); then
+        echo "    6. Reboot: the NVIDIA GPU change (nouveau blacklist) takes effect after a restart."
+    fi
 }
 
 # --- main -----------------------------------------------------------------------------
